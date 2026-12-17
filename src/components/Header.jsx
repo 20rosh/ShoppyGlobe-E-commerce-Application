@@ -3,9 +3,7 @@ import { useState } from "react";
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  function closeMenu() {
-    setMenuOpen(false);
-  }
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <header className="site-header">
@@ -13,7 +11,7 @@ function Header() {
         <a className="site-logo" href="/" aria-label="ShoppyGlobe home">
           Shoppy<span>Globe</span>
         </a>
-        
+
         <nav
           id="primary-navigation"
           className={`primary-navigation${menuOpen ? " is-open" : ""}`}
@@ -52,7 +50,7 @@ function Header() {
           </button>
         </div>
       </div>
-     
+
     </header>
   );
 }

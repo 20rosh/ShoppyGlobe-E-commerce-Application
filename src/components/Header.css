@@ -4,7 +4,7 @@
   border-radius: 5px;
   color: var(--accent);
   background: var(--accent-bg);
-  border: 2px solid transparent;
+  border: 2px solid #5684c4;
   transition: border-color 0.3s;
   margin-bottom: 24px;
 
@@ -16,7 +16,11 @@
     outline-offset: 2px;
   }
 }
-
+.site-header{
+  border-radius: 20px;
+  border: 1px solid #b7d1f2;
+  color:#18345b
+}
 .hero {
   position: relative;
 
@@ -192,8 +196,8 @@
   position: relative;
   z-index: 2;
   padding: 18px max(24px, calc((100% - 1200px) / 2));
-  color: #fff;
-  background: #172554;
+  color: #f7fbff;
+  background: #315f9f;
   box-shadow: 0 3px 12px rgb(15 23 42 / 16%);
 }
 
@@ -206,7 +210,7 @@
 
 .site-logo {
   flex-shrink: 0;
-  color: #fff;
+  color: #ffd1e3;
   font-size: 1.6rem;
   font-weight: 800;
   letter-spacing: -0.06em;
@@ -214,7 +218,7 @@
 }
 
 .site-logo span {
-  color: #fbbf24;
+  color: #ffd1e3;
 }
 
 .primary-navigation {
@@ -224,14 +228,14 @@
 }
 
 .primary-navigation a {
-  color: #e2e8f0;
+  color: #eaf3ff;
   font-weight: 600;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .primary-navigation a:hover {
-  color: #fbbf24;
+  color: #ffb7d0;
 }
 
 .cart-menu {
@@ -256,8 +260,8 @@
 .cart-button {
   padding: 9px 14px;
   border-radius: 7px;
-  color: #172554;
-  background: #fbbf24;
+  color: #244a7a;
+  background: #f29abd;
   font-weight: 700;
 }
 
@@ -273,13 +277,12 @@
 
 .header-search {
   display: flex;
-  box-sizing: border-box;
   width: min(100%, 680px);
   margin: 18px auto 0;
   overflow: hidden;
-  border: 1px solid #cbd5e1;
   border-radius: 8px;
-  background: #fff;
+  background: #f7fbff;
+  border: 1px solid #a8c8ef;
 }
 
 .header-search input {
@@ -293,18 +296,18 @@
 }
 
 .header-search input:focus-visible {
-  box-shadow: inset 0 0 0 2px #fbbf24;
+  box-shadow: inset 0 0 0 2px #f29abd;
 }
 
 .header-search button {
   width: 52px;
-  color: #172554;
-  background: #fbbf24;
+  color: #244a7a;
+  background: #f29abd;
 }
 
 .header-search button:hover,
 .cart-button:hover {
-  background: #f59e0b;
+  background: #df79a1;
 }
 
 .header-search button svg {
@@ -364,13 +367,13 @@
     width: 19px;
     height: 2px;
     border-radius: 2px;
-    background: #fff;
+    background: #f7fbff;
   }
 
   .menu-toggle:focus-visible,
   .cart-button:focus-visible,
   .header-search button:focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid #f7fbff;
     outline-offset: 3px;
   }
 
@@ -383,7 +386,7 @@
     align-items: stretch;
     gap: 0;
     padding: 8px 18px 16px;
-    background: #172554;
+    background: #244a7a;
     box-shadow: 0 8px 12px rgb(15 23 42 / 16%);
   }
 
