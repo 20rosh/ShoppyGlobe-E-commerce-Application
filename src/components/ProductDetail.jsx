@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
+import CartAddedNotice from './CartAddedNotice'
 
 function ProductDetail() {
-  const { addToCart } = useCart()
+  const { items, addToCart } = useCart()
   const { id } = useParams()
   const [product, setProduct] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [addedToCart, setAddedToCart] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -62,6 +64,9 @@ function ProductDetail() {
     return null
   }
 
+  const itemQuantity =
+    items.find((item) => item.id === product.id)?.quantity ?? 0
+
   return (
     <main className="product-detail-page">
       <Link className="detail-back-link" to="/">← Back to products</Link>
@@ -98,8 +103,20 @@ function ProductDetail() {
               {product.stock > 0 ? `In stock (${product.stock} available)` : 'Out of stock'}
             </p>
           )}
-          <button className="add-to-cart-button" type="button" onClick={() => addToCart(product)}>Add to cart</button>
-
+          <button
+            className="add-to-cart-button"
+            type="button"
+            disabled={product.stock === 0}
+            onClick={() => {
+              addToCart(product)
+              setAddedToCart(true)
+            }}
+          >
+            Add to cart
+          </button>
+          {addedToCart && itemQuantity > 0 && (
+            <CartAddedNotice quantity={itemQuantity} />
+          )}
         </div>
       </section>
     </main>

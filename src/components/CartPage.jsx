@@ -13,7 +13,14 @@ function CartPage() {
         <div className="cart-item-info"><h2>{item.title}</h2><p>${Number(item.price).toFixed(2)}</p>
           <label>Quantity <input aria-label={`Quantity for ${item.title}`} type="number" min="1" value={item.quantity} onChange={(event) => changeQuantity(item.id, Number(event.target.value))} /></label>
         </div>
-        <button type="button" onClick={() => removeFromCart(item.id)}>Remove</button>
+        <button
+          className="cart-item-remove"
+          type="button"
+          aria-label={`Remove ${item.title} from cart`}
+          onClick={() => removeFromCart(item.id)}
+        >
+          Remove
+        </button>
       </article>)}</div>
       <p className="cart-total">Total: ${total.toFixed(2)}</p>
     </>}
