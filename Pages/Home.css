@@ -15,10 +15,12 @@
   justify-content: space-between;
   gap: 40px;
   background: linear-gradient(120deg, #fff0e8, #fffaf5);
+  overflow: hidden;
 }
 
 .hero-content {
   max-width: 550px;
+  animation: home-fade-up 0.65s ease-out both;
 }
 
 .hero-tag,
@@ -59,12 +61,30 @@
   text-decoration: none;
   border-radius: 7px;
   font-weight: 700;
-  transition: 0.3s;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
 .shop-now-btn:hover {
   background: #a95640;
-  transform: translateY(-3px);
+  box-shadow: 0 9px 18px rgb(169 86 64 / 24%);
+  transform: translateY(-4px);
+}
+
+.shop-now-btn span {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.shop-now-btn:hover span {
+  transform: translateX(4px);
+}
+
+.shop-now-btn:focus-visible,
+.promo-section a:focus-visible,
+.newsletter-section a:focus-visible,
+.category-card:focus-visible {
+  outline: 3px solid #a95640;
+  outline-offset: 4px;
 }
 
 .hero-stats {
@@ -94,6 +114,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  animation: home-fade-in 0.8s ease-out both;
 }
 
 .hero-circle {
@@ -105,6 +126,14 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  box-shadow: 0 22px 50px rgb(91 48 32 / 12%);
+  animation: hero-float 5s ease-in-out infinite;
+  transition: transform 0.25s ease;
+}
+
+.hero-circle:hover {
+  animation-play-state: paused;
+  transform: scale(1.025);
 }
 
 .shopping-emoji {
@@ -119,6 +148,19 @@
   font-size: 13px;
   font-weight: 700;
   box-shadow: 0 8px 25px #5b302015;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-circle:hover .floating-tag {
+  box-shadow: 0 12px 28px #5b302025;
+}
+
+.tag-one {
+  animation: tag-float 4s ease-in-out infinite;
+}
+
+.tag-two {
+  animation: tag-float 4.5s ease-in-out -1s infinite;
 }
 
 .tag-one {
@@ -144,10 +186,21 @@
   display: flex;
   align-items: center;
   gap: 13px;
+  transition: transform 0.22s ease;
+}
+
+.benefit-item:hover {
+  transform: translateY(-4px);
 }
 
 .benefit-item > span {
   font-size: 29px;
+  display: inline-block;
+  transition: transform 0.22s ease;
+}
+
+.benefit-item:hover > span {
+  transform: rotate(-8deg) scale(1.12);
 }
 
 .benefit-item h3 {
@@ -192,6 +245,12 @@
   border-radius: 8px;
   background: #fff;
   box-shadow: 0 4px 14px #5b30200d;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-search:focus-within {
+  border-color: #ce765b;
+  box-shadow: 0 0 0 4px rgb(206 118 91 / 14%);
 }
 
 .product-search-label {
@@ -226,6 +285,12 @@
   border: 0;
   color: #fff;
   background: #ce765b;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.product-search button:hover {
+  background: #a95640;
 }
 
 .product-search button svg {
@@ -235,6 +300,11 @@
   stroke: currentColor;
   stroke-linecap: round;
   stroke-width: 2;
+  transition: transform 0.2s ease;
+}
+
+.product-search button:hover svg {
+  transform: scale(1.12);
 }
 
 /* CATEGORIES */
@@ -250,16 +320,23 @@
   padding: 25px 20px;
   text-decoration: none;
   color: #30251f;
-  transition: 0.3s;
+  box-shadow: 0 4px 14px rgb(91 48 32 / 5%);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .category-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 25px #5b302015;
+  transform: translateY(-7px) scale(1.015);
+  box-shadow: 0 16px 30px #5b30201f;
 }
 
 .category-card > span {
   font-size: 38px;
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.category-card:hover > span {
+  transform: scale(1.16) rotate(-5deg);
 }
 
 .category-card h3 {
@@ -298,6 +375,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.promo-section:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgb(91 48 32 / 12%);
 }
 
 .promo-section span,
@@ -323,10 +406,20 @@
   color: #a95640;
   font-weight: 700;
   text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.promo-section a:hover {
+  color: #713626;
 }
 
 .promo-emoji {
   font-size: 90px;
+  transition: transform 0.3s ease;
+}
+
+.promo-section:hover .promo-emoji {
+  transform: rotate(-8deg) scale(1.08);
 }
 
 /* PRODUCTS */
@@ -365,6 +458,53 @@
   border-radius: 7px;
   white-space: nowrap;
   font-weight: 700;
+  transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.newsletter-section a:hover {
+  background: #a95640;
+  box-shadow: 0 8px 18px rgb(0 0 0 / 18%);
+  transform: translateY(-3px);
+}
+
+@keyframes home-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes home-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes tag-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
 }
 
 /* RESPONSIVE DESIGN */
@@ -376,6 +516,7 @@
   .hero-circle {
     width: 240px;
     height: 240px;
+    animation-duration: 6s;
   }
 
   .shopping-emoji {
@@ -397,6 +538,45 @@
     flex-direction: column;
     text-align: center;
     padding: 50px 6%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-content,
+    .hero-visual,
+    .hero-circle,
+    .floating-tag {
+      animation: none;
+    }
+
+    .shop-now-btn,
+    .shop-now-btn span,
+    .hero-circle,
+    .floating-tag,
+    .benefit-item,
+    .benefit-item > span,
+    .product-search,
+    .product-search button,
+    .product-search button svg,
+    .category-card,
+    .category-card > span,
+    .promo-section,
+    .promo-emoji,
+    .newsletter-section a {
+      transition: none;
+    }
+
+    .shop-now-btn:hover,
+    .shop-now-btn:hover span,
+    .hero-circle:hover,
+    .benefit-item:hover,
+    .benefit-item:hover > span,
+    .category-card:hover,
+    .category-card:hover > span,
+    .promo-section:hover,
+    .promo-section:hover .promo-emoji,
+    .newsletter-section a:hover {
+      transform: none;
+    }
   }
 
   .hero-content > p {
