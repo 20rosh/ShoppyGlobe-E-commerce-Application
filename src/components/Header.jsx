@@ -1,9 +1,11 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useCart } from "../context/useCart.js";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { cartCount } = useCart();
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -26,8 +28,8 @@ function Header() {
           className={`primary-navigation${menuOpen ? " is-open" : ""}`}
           aria-label="Main navigation"
         >
-          <Link to="/" onClick={closeMenu}>
-            Home
+          <Link to="/products" onClick={closeMenu}>
+            Products
           </Link>
 
           <a href="/about" onClick={closeMenu}>
@@ -49,6 +51,11 @@ function Header() {
               <circle cx="18" cy="20" r="1" />
             </svg>
             Cart
+            {cartCount > 0 && (
+              <span className="cart-count" aria-label={`${cartCount} items in cart`}>
+                {cartCount}
+              </span>
+            )}
           </Link>
           
 

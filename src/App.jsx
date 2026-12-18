@@ -1,13 +1,14 @@
+import { Routes, Route } from "react-router-dom";
 
-import { Routes, Route } from 'react-router-dom'
+import Header from "./components/Header";
+import ProductDetail from "./components/ProductDetail";
+import ProductList from "./components/ProductList";
+import Home from "../Pages/Home";
+import About from "../Pages/About";
+import Cart from "../Pages/Cart";
 
-import Header from './components/Header'
-import Home from '../Pages/Home'
-import About from '../Pages/About'
-import Cart from '../Pages/Cart'
-
-import './App.css'
-import './components/Header.css'
+import "./App.css";
+import "./components/Header.css";
 
 function App() {
   return (
@@ -16,13 +17,15 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/products" element={<ProductList />} />
+        <Route path="/products/:id" element={<ProductDetail />} />
 
         <Route path="/about" element={<About />} />
 
         <Route path="/cart" element={<Cart />} />
       </Routes>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

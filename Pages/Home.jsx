@@ -6,7 +6,7 @@ import './Home.css'
 function Home() {
   return (
     <main className="home-page">
- <SearchBar />
+
       {/* Hero Section */}
       <section className="hero-section">
         <div className="hero-content">

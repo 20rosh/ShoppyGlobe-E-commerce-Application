@@ -1,4 +1,5 @@
 import useList from '../utlis/useList'
+import ProductItem from './ProductItem'
 
 function ProductList() {
   const { products, loading, error, retry } = useList()
@@ -27,6 +28,7 @@ function ProductList() {
       <div className="products-heading">
         <div>
           <p className="products-eyebrow">Find your next favorite</p>
+          
           <h1>Popular products</h1>
         </div>
         <p className="products-count">{products.length} products</p>
@@ -37,32 +39,7 @@ function ProductList() {
       ) : (
         <div className="products-grid">
           {products.map((product) => (
-            <article className="product-card" key={product.id}>
-              <div className="product-image-wrap">
-                <img
-                  className="product-image"
-                  src={product.thumbnail}
-                  alt={product.title}
-                  loading="lazy"
-                />
-                {product.discountPercentage > 0 && (
-                  <span className="product-discount">
-                    -{Math.round(product.discountPercentage)}%
-                  </span>
-                )}
-              </div>
-              <div className="product-details">
-                <p className="product-category">{product.category}</p>
-                <h2 className="product-title">{product.title}</h2>
-                <p className="product-description">{product.description}</p>
-                <div className="product-meta">
-                  <span className="product-price">${product.price.toFixed(2)}</span>
-                  <span className="product-rating" aria-label={`Rated ${product.rating} out of 5`}>
-                    <span aria-hidden="true">★</span> {product.rating}
-                  </span>
-                </div>
-              </div>
-            </article>
+            <ProductItem key={product.id} product={product} />
           ))}
         </div>
       )}

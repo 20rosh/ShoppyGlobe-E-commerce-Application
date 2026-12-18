@@ -266,6 +266,17 @@
   font-weight: 700;
 }
 
+.cart-count {
+  min-width: 20px;
+  height: 20px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  color: #fff;
+  background: #a95640;
+  font-size: 0.75rem;
+}
+
 .cart-button svg {
   width: 20px;
   height: 20px;
