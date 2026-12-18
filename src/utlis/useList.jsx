@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 const PRODUCTS_URL = 'https://dummyjson.com/products'
 
@@ -9,7 +9,7 @@ function useList() {
   const [loading, setLoading] = useState(true)
   // Error – stores an error message if something goes wrong.
   const [error, setError] = useState('')
-  const [reloadKey, setReloadKey] = useState(0)
+  const [requestId, setRequestId] = useState(0)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -27,13 +27,15 @@ function useList() {
 
         const data = await response.json()
 
-        if (!Array.isArray(data.products)) {
+        if (!Array.isArray(data?.products)) {
           throw new Error('The products response was not in the expected format.')
         }
 
-        setProducts(data.products)
+        if (!controller.signal.aborted) {
+          setProducts(data.products)
+        }
       } catch (fetchError) {
-        if (fetchError.name !== 'AbortError') {
+        if (!controller.signal.aborted) {
           setError(fetchError instanceof Error ? fetchError.message : 'Could not load products.')
         }
       } finally {
@@ -46,13 +48,17 @@ function useList() {
     fetchProducts()
 
     return () => controller.abort()
-  }, [reloadKey])
+  }, [requestId])
+
+  const retry = useCallback(() => {
+    setRequestId((currentRequestId) => currentRequestId + 1)
+  }, [])
 
   return {
     products,
     loading,
     error,
-    retry: () => setReloadKey((key) => key + 1),
+    retry,
   }
 }
 
