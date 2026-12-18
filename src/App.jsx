@@ -1,18 +1,20 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 
-import Header from "./components/Header";
-import ProductDetail from "./components/ProductDetail";
-import ProductList from "./components/ProductList";
-import Home from "../Pages/Home";
-import About from "../Pages/About";
-import CartPage from "./components/CartPage";
+const Header = lazy(() => import("./components/Header"));
+const ProductDetail = lazy(() => import("./components/ProductDetail"));
+const ProductList = lazy(() => import("./components/ProductList"));
+const Home = lazy(() => import("../Pages/Home"));
+const About = lazy(() => import("../Pages/About"));
+const CartPage = lazy(() => import("./components/CartPage"));
 
 import "./App.css";
 import "./components/Header.css";
 
 function App() {
   return (
-    <>
+    <Suspense fallback={<div className="component-loading" role="status">Loading page...</div>}>
+      <>
       <Header />
 
       <Routes>
@@ -24,7 +26,8 @@ function App() {
         <Route path="/cart" element={<CartPage />} />
 
       </Routes>
-    </>
+      </>
+    </Suspense>
   );
 }
 

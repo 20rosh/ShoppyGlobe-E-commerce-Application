@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
-import CartAddedNotice from './CartAddedNotice'
+const CartAddedNotice = lazy(() => import('./CartAddedNotice'))
 
 function ProductDetail() {
   const { items, addToCart } = useCart()
@@ -77,6 +77,8 @@ function ProductDetail() {
             src={product.thumbnail}
             alt={product.title}
             className="product-detail-image"
+            loading="lazy"
+            decoding="async"
           />
           {product.discountPercentage > 0 && (
             <span className="product-discount">
@@ -115,7 +117,7 @@ function ProductDetail() {
             Add to cart
           </button>
           {addedToCart && itemQuantity > 0 && (
-            <CartAddedNotice quantity={itemQuantity} />
+            <Suspense fallback={null}><CartAddedNotice quantity={itemQuantity} /></Suspense>
           )}
         </div>
       </section>

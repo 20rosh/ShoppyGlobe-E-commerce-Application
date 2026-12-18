@@ -29,6 +29,7 @@ function ProductItem({ product }) {
           src={product.thumbnail}
           alt={product.title}
           loading="lazy"
+          decoding="async"
         />
         {discount !== null && (
           <span className="product-discount">-{discount}%</span>

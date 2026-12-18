@@ -1,6 +1,7 @@
 
-import ProductList from '../src/components/ProductList'
-import SearchBar from '../src/components/SearchBar'
+import { lazy, Suspense } from 'react'
+const ProductList = lazy(() => import('../src/components/ProductList'))
+const SearchBar = lazy(() => import('../src/components/SearchBar'))
 import './Home.css'
 
 function Home() {
@@ -139,7 +140,9 @@ function Home() {
             <h2>What are you looking for?</h2>
           </div>
         </div>
-        <SearchBar />
+        <Suspense fallback={<div className="component-loading" role="status">Loading search...</div>}>
+          <SearchBar />
+        </Suspense>
       </section>
 
       {/* Products */}
@@ -152,7 +155,9 @@ function Home() {
           </div>
         </div>
 
-        <ProductList />
+        <Suspense fallback={<div className="component-loading" role="status">Loading products...</div>}>
+          <ProductList />
+        </Suspense>
       </section>
 
       {/* Newsletter */}

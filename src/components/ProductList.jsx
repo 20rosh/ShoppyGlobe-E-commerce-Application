@@ -1,5 +1,6 @@
+import { lazy, Suspense } from 'react'
 import useList from '../utlis/useList'
-import ProductItem from './ProductItem'
+const ProductItem = lazy(() => import('./ProductItem'))
 
 function ProductList() {
   const { products, loading, error, retry } = useList()
@@ -38,7 +39,9 @@ function ProductList() {
       ) : (
         <div className="products-grid">
           {products.map((product) => (
-            <ProductItem key={product.id} product={product} />
+            <Suspense key={product.id} fallback={<article className="product-card" aria-hidden="true" />}>
+              <ProductItem product={product} />
+            </Suspense>
           ))}
         </div>
       )}

@@ -9,7 +9,7 @@ function CartPage() {
     <h1>Your cart</h1>
     {items.length === 0 ? <p className="cart-empty">Your cart is empty. <Link to="/products">Browse products</Link></p> : <>
       <div className="cart-items">{items.map((item) => <article className="cart-item" key={item.id}>
-        <img src={item.thumbnail} alt={item.title} />
+        <img src={item.thumbnail} alt={item.title} loading="lazy" decoding="async" />
         <div className="cart-item-info"><h2>{item.title}</h2><p>${Number(item.price).toFixed(2)}</p>
           <label>Quantity <input aria-label={`Quantity for ${item.title}`} type="number" min="1" value={item.quantity} onChange={(event) => changeQuantity(item.id, Number(event.target.value))} /></label>
         </div>

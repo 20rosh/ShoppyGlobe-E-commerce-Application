@@ -8,6 +8,12 @@ body{
   padding: 44px 0 64px;
 }
 
+.component-loading {
+  width: min(100% - 40px, 1200px);
+  margin: 24px auto;
+  color: #315f9f;
+}
+
 .products-heading {
   display: flex;
   align-items: flex-end;

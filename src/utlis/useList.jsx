@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const PRODUCTS_URL = 'https://dummyjson.com/products?limit=50'
+const PRODUCTS_URL = 'https://dummyjson.com/products'
 
 function useList() {
   // Products – stores the products received from the API.
