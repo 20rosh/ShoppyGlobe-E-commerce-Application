@@ -1,8 +1,9 @@
 .site-footer {
   margin-top: 40px;
-  border-top: 4px solid #ce765b;
-  color: #f7eee8;
-  background: #30251f;
+  margin-bottom: 50px;
+  border-top: 4px solid #a38718;
+  color: #520724;
+  background: #fcbf57;
 }
 
 .footer-content {
@@ -10,7 +11,7 @@
   width: min(100% - 40px, 1200px);
   min-height: 132px;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 24px;
   margin: 0 auto;
   padding: 28px 0;
@@ -23,24 +24,24 @@
 }
 
 .footer-logo {
-  color: #fffaf6;
+  color: #520724;
   font-size: 1.35rem;
   font-weight: 800;
   letter-spacing: -0.04em;
 }
 
 .footer-logo span {
-  color: #e9a089;
+  color: #96204d;
 }
 
 .footer-brand .footer-tagline {
   margin-top: 7px;
-  color: #d5c6bd;
+  color: #520724;
   font-size: 0.9rem;
 }
 
 .footer-copyright {
-  color: #d5c6bd;
+  color: #520724;
   font-size: 0.85rem;
 }
 

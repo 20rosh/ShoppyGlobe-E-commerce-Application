@@ -1,9 +1,15 @@
 import { lazy, Suspense } from 'react'
+import { Link } from 'react-router-dom'
 import useList from '../utlis/useList'
 const ProductItem = lazy(() => import('./ProductItem'))
 
-function ProductList() {
+function ProductList({ limit }) {
   const { products, loading, error, retry } = useList()
+  const visibleProducts =
+    Number.isInteger(limit) && limit >= 0
+      ? products.slice(0, limit)
+      : products
+  const hasMoreProducts = visibleProducts.length < products.length
 
   if (loading) {
     return (
@@ -31,19 +37,28 @@ function ProductList() {
           <p className="products-eyebrow">Find your next favorite</p>
           <h1>Popular products</h1>
         </div>
-        <p className="products-count">{products.length} products</p>
+        <p className="products-count">
+          {hasMoreProducts
+            ? `Showing ${visibleProducts.length} of ${products.length} products`
+            : `${products.length} products`}
+        </p>
       </div>
 
-      {products.length === 0 ? (
+      {visibleProducts.length === 0 ? (
         <p className="products-message">No products found.</p>
       ) : (
         <div className="products-grid">
-          {products.map((product) => (
+          {visibleProducts.map((product) => (
             <Suspense key={product.id} fallback={<article className="product-card" aria-hidden="true" />}>
               <ProductItem product={product} />
             </Suspense>
           ))}
         </div>
+      )}
+      {hasMoreProducts && (
+        <Link className="view-all-products" to="/products">
+          View all products
+        </Link>
       )}
     </main>
   )

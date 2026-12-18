@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
-const PRODUCTS_URL = 'https://dummyjson.com/products'
+const PRODUCTS_URL = 'https://dummyjson.com/products?limit=0'
 
 function useList() {
   // Products – stores the products received from the API.

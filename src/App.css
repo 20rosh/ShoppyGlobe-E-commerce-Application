@@ -42,6 +42,29 @@ body{
   color: #64748b;
 }
 
+.view-all-products {
+  display: block;
+  width: fit-content;
+  margin: 28px auto 0;
+  padding: 11px 18px;
+  border: 1px solid #244a7a;
+  border-radius: 7px;
+  color: #244a7a;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.view-all-products:hover {
+  color: #fff;
+  background: #244a7a;
+}
+
+.view-all-products:focus-visible {
+  outline: 2px solid #315f9f;
+  outline-offset: 3px;
+}
+
 .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
