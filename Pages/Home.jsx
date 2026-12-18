@@ -35,7 +35,7 @@ function Home() {
               <small>Happy Customers</small>
             </div>
             <div>
-              <strong>500+</strong>
+              <strong>100+</strong>
               <small>Products</small>
             </div>
           </div>

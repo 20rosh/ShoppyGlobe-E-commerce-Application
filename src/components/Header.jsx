@@ -32,9 +32,9 @@ function Header() {
             Products
           </Link>
 
-          <a href="/about" onClick={closeMenu}>
+          <Link to="/about" onClick={closeMenu}>
             About
-          </a>
+          </Link>
         </nav>
 
         {/* Mobile Menu */}
