@@ -28,7 +28,6 @@ function ProductList() {
       <div className="products-heading">
         <div>
           <p className="products-eyebrow">Find your next favorite</p>
-          
           <h1>Popular products</h1>
         </div>
         <p className="products-count">{products.length} products</p>

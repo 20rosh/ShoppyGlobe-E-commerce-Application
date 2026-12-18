@@ -1,9 +1,6 @@
 import { Link } from 'react-router-dom'
-import { useCart } from '../context/useCart.js'
 
 function ProductItem({ product }) {
-  const { addToCart } = useCart()
-
   if (!product) {
     return null
   }
@@ -53,13 +50,6 @@ function ProductItem({ product }) {
             </span>
           )}
         </div>
-        <button
-          className="add-to-cart-button"
-          type="button"
-          onClick={() => addToCart(product)}
-        >
-          Add to Cart
-        </button>
       </div>
     </article>
   )

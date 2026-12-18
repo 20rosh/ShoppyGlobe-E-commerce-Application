@@ -1,6 +1,6 @@
 
-import SearchBar from '../src/components/SearchBar'
 import ProductList from '../src/components/ProductList'
+import SearchBar from '../src/components/SearchBar'
 import './Home.css'
 
 function Home() {
@@ -132,7 +132,6 @@ function Home() {
         <div className="promo-emoji">🎁</div>
       </section>
 
-      {/* Product Search */}
       <section className="home-search">
         <div className="section-heading">
           <div>

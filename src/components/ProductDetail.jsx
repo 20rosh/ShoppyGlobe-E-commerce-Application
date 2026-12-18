@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { useCart } from '../context/useCart.js'
+import { useCart } from '../context/CartContext'
 
 function ProductDetail() {
-  const { id } = useParams()
   const { addToCart } = useCart()
+  const { id } = useParams()
   const [product, setProduct] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -98,15 +98,8 @@ function ProductDetail() {
               {product.stock > 0 ? `In stock (${product.stock} available)` : 'Out of stock'}
             </p>
           )}
+          <button className="add-to-cart-button" type="button" onClick={() => addToCart(product)}>Add to cart</button>
 
-          <button
-            className="detail-add-to-cart"
-            type="button"
-            onClick={() => addToCart(product)}
-            disabled={product.stock === 0}
-          >
-            {product.stock === 0 ? 'Out of Stock' : 'Add to Cart'}
-          </button>
         </div>
       </section>
     </main>
