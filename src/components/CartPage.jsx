@@ -23,6 +23,7 @@ function CartPage() {
         </button>
       </article>)}</div>
       <p className="cart-total">Total: ${total.toFixed(2)}</p>
+      <div className="cart-checkout-action"><Link to="/checkout">Continue to checkout</Link></div>
     </>}
   </main>
 }
