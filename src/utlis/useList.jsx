@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 
-const PRODUCTS_URL = 'https://dummyjson.com/products?limit=20'
+const PRODUCTS_URL = 'https://dummyjson.com/products?limit=50'
 
 function useList() {
+  // Products – stores the products received from the API.
   const [products, setProducts] = useState([])
+  // Loading – tells whether products are being fetched.
   const [loading, setLoading] = useState(true)
+  // Error – stores an error message if something goes wrong.
   const [error, setError] = useState('')
   const [reloadKey, setReloadKey] = useState(0)
 

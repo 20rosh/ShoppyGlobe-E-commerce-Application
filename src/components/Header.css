@@ -197,7 +197,7 @@
   z-index: 2;
   padding: 18px max(24px, calc((100% - 1200px) / 2));
   color: #f7fbff;
-  background: #315f9f;
+  background: #c58414;
   box-shadow: 0 3px 12px rgb(15 23 42 / 16%);
 }
 
@@ -210,7 +210,7 @@
 
 .site-logo {
   flex-shrink: 0;
-  color: #ffd1e3;
+  color: #520724;
   font-size: 1.6rem;
   font-weight: 800;
   letter-spacing: -0.06em;
@@ -218,7 +218,7 @@
 }
 
 .site-logo span {
-  color: #ffd1e3;
+  color: #96204d;
 }
 
 .primary-navigation {
@@ -248,6 +248,7 @@
 /* Header Search */
 .cart-button,
 .header-search button {
+  text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: left;
@@ -261,7 +262,7 @@
   padding: 9px 14px;
   border-radius: 7px;
   color: #244a7a;
-  background: #f29abd;
+  background: #f4b90a;
   font-weight: 700;
 }
 
@@ -296,18 +297,18 @@
 }
 
 .header-search input:focus-visible {
-  box-shadow: inset 0 0 0 2px #f29abd;
+  box-shadow: inset 0 0 0 2px #8364c2;
 }
 
 .header-search button {
   width: 52px;
   color: #244a7a;
-  background: #f29abd;
+  background: #f4b90a;
 }
 
 .header-search button:hover,
 .cart-button:hover {
-  background: #df79a1;
+  background: #e5e103;
 }
 
 .header-search button svg {

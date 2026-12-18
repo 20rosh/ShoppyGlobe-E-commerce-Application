@@ -1,4 +1,6 @@
+
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -8,32 +10,49 @@ function Header() {
   return (
     <header className="site-header">
       <div className="header-main">
-        <a className="site-logo" href="/" aria-label="ShoppyGlobe home">
-          Shoppy<span>Globe</span>
-        </a>
 
+        {/* Website Logo */}
+        <div
+          className="site-logo"
+          aria-label="ShoppyGlobe home"
+          onClick={closeMenu}
+        >
+          Shoppy<span>Globe</span>
+        </div>
+
+        {/* Navigation Links */}
         <nav
           id="primary-navigation"
           className={`primary-navigation${menuOpen ? " is-open" : ""}`}
           aria-label="Main navigation"
         >
-          <a href="/" onClick={closeMenu}>
+          <Link to="/" onClick={closeMenu}>
             Home
-          </a>
-          <a href="#about" onClick={closeMenu}>
+          </Link>
+
+          <a href="/about" onClick={closeMenu}>
             About
           </a>
         </nav>
 
+        {/* Cart and Mobile Menu */}
         <div className="cart-menu">
-          <button className="cart-button" type="button" onClick={closeMenu}>
+
+          <Link
+            className="cart-button"
+            to="/cart"
+            onClick={closeMenu}
+          >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6" />
               <circle cx="10" cy="20" r="1" />
               <circle cx="18" cy="20" r="1" />
             </svg>
             Cart
-          </button>
+          </Link>
+          
+
+          {/* Mobile Menu Toggle */}
           <button
             className="menu-toggle"
             type="button"
@@ -48,9 +67,9 @@ function Header() {
             <span />
             <span />
           </button>
+
         </div>
       </div>
-
     </header>
   );
 }

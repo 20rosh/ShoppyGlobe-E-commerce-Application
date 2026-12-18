@@ -1,17 +1,26 @@
-import SearchBar from './components/SearchBar'
-import Header from './components/Header'
-import './App.css'
-import './components/Header.css';
-import ProductList from './components/ProductList';
 
+import { Routes, Route } from 'react-router-dom'
+
+import Header from './components/Header'
+import Home from '../Pages/Home'
+import About from '../Pages/About'
+import Cart from '../Pages/Cart'
+
+import './App.css'
+import './components/Header.css'
 
 function App() {
-
   return (
     <>
-      <Header/>
-      <SearchBar/>
-      <ProductList/>
+      <Header />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+
+        <Route path="/about" element={<About />} />
+
+        <Route path="/cart" element={<Cart />} />
+      </Routes>
     </>
   )
 }

@@ -1,5 +1,4 @@
 body{
-    color: #18345b;
     background-color: #f1f7ff;
 }
 
@@ -67,7 +66,7 @@ body{
 }
 
 .product-image {
-  width: 100%;
+  width: 180px;
   height: 100%;
   padding: 16px;
   box-sizing: border-box;
