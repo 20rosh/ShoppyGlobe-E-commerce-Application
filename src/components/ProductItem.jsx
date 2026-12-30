@@ -1,6 +1,17 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { addToCart } from '../store/cartSlice'
+import { selectCartItemQuantity } from '../store/cartSelectors'
+import CartAddedNotice from './CartAddedNotice'
 
 function ProductItem({ product }) {
+  const dispatch = useDispatch()
+  const [addedToCart, setAddedToCart] = useState(false)
+  const itemQuantity = useSelector((state) =>
+    selectCartItemQuantity(state, product?.id),
+  )
+
   if (!product) {
     return null
   }
@@ -50,16 +61,20 @@ function ProductItem({ product }) {
             </span>
           )}
         </div>
-        {/* <button
+        <button
           className="add-to-cart-button"
           type="button"
+          disabled={product.stock === 0}
           onClick={() => {
-            addToCart(product)
+            dispatch(addToCart(product))
             setAddedToCart(true)
           }}
         >
           Add to cart
-        </button> */}
+        </button>
+        {addedToCart && itemQuantity > 0 && (
+          <CartAddedNotice quantity={itemQuantity} />
+        )}
       </div>
     </article>
   )
