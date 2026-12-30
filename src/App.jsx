@@ -10,6 +10,7 @@ const CartPage = lazy(() => import("./components/CartPage"));
 const CheckoutPage = lazy(() => import("./components/CheckoutPage"));
 const Feedback = lazy(() => import("./components/Feedback"));
 const Footer = lazy(() => import("./components/Footer"));
+const NotFound = lazy(() => import("./components/NotFound"));
 
 import "./App.css";
 import "./components/Header.css";
@@ -29,6 +30,7 @@ function App() {
         <Route path="/cart" element={<CartPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/feedback" element={<Feedback />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
       <Footer/>
