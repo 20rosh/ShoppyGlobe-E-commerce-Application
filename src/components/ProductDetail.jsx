@@ -1,15 +1,20 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { useCart } from '../context/CartContext'
+import { useDispatch, useSelector } from 'react-redux'
+import { addToCart } from '../store/cartSlice'
+import { selectCartItemQuantity } from '../store/cartSelectors'
 const CartAddedNotice = lazy(() => import('./CartAddedNotice'))
 
 function ProductDetail() {
-  const { items, addToCart } = useCart()
   const { id } = useParams()
+  const dispatch = useDispatch()
   const [product, setProduct] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [addedToCart, setAddedToCart] = useState(false)
+  const itemQuantity = useSelector((state) =>
+    selectCartItemQuantity(state, product?.id),
+  )
 
   useEffect(() => {
     const controller = new AbortController()
@@ -64,9 +69,6 @@ function ProductDetail() {
     return null
   }
 
-  const itemQuantity =
-    items.find((item) => item.id === product.id)?.quantity ?? 0
-
   return (
     <main className="product-detail-page">
       <Link className="detail-back-link" to="/">← Back to products</Link>
@@ -110,7 +112,7 @@ function ProductDetail() {
             type="button"
             disabled={product.stock === 0}
             onClick={() => {
-              addToCart(product)
+              dispatch(addToCart(product))
               setAddedToCart(true)
             }}
           >

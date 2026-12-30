@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
-import { useCart } from '../context/CartContext'
+import { useSelector } from 'react-redux'
+import { selectCartItems, selectCartTotal } from '../store/cartSelectors'
 
 function CheckoutPage() {
-  const { items } = useCart()
-  const total = items.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0)
+  const items = useSelector(selectCartItems)
+  const total = useSelector(selectCartTotal)
 
   return <main className="checkout-page">
     <h1>Checkout</h1>

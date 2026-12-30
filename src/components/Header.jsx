@@ -1,11 +1,12 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useCart } from "../context/CartContext";
+import { useSelector } from "react-redux";
+import { selectCartCount } from "../store/cartSelectors";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { cartCount } = useCart();
+  const cartCount = useSelector(selectCartCount);
 
   const closeMenu = () => setMenuOpen(false);
 

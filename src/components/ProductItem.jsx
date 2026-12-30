@@ -1,12 +1,6 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useCart } from '../context/CartContext'
-import CartAddedNotice from './CartAddedNotice'
 
 function ProductItem({ product }) {
-  const { items, addToCart } = useCart()
-  const [addedToCart, setAddedToCart] = useState(false)
-
   if (!product) {
     return null
   }
@@ -14,9 +8,6 @@ function ProductItem({ product }) {
   const discount = Number(product.discountPercentage) > 0
     ? Math.round(product.discountPercentage)
     : null
-  const itemQuantity =
-    items.find((item) => item.id === product.id)?.quantity ?? 0
-
   return (
     <article className="product-card">
       <Link
@@ -69,9 +60,6 @@ function ProductItem({ product }) {
         >
           Add to cart
         </button> */}
-        {addedToCart && itemQuantity > 0 && (
-          <CartAddedNotice quantity={itemQuantity} />
-        )}
       </div>
     </article>
   )
