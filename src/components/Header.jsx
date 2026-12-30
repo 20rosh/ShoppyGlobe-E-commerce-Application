@@ -15,13 +15,14 @@ function Header() {
       <div className="header-main">
 
         {/* Website Logo */}
-        <div
+        <Link
           className="site-logo"
+          to="/"
           aria-label="ShoppyGlobe home"
           onClick={closeMenu}
         >
           Shoppy<span>Globe</span>
-        </div>
+        </Link>
 
         {/* Navigation Links */}
         <nav
