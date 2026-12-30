@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShoppyGlobe</title>
+    <script>
+      const basePath = '/ShoppyGlobe-E-commerce-Application'
+      const requestedPath = window.location.pathname.slice(basePath.length)
+      sessionStorage.setItem(
+        'github-pages-redirect',
+        requestedPath + window.location.search + window.location.hash,
+      )
+      window.location.replace(`${basePath}/`)
+    </script>
+  </head>
+  <body>
+    <p>Loading ShoppyGlobe...</p>
+  </body>
+</html>

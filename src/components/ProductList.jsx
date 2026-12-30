@@ -15,10 +15,16 @@ function ProductList({ limit }) {
       ? products.slice(0, limit)
       : products
   const hasMoreProducts = visibleProducts.length < products.length
+  const searchBar = (
+    <Suspense fallback={<div className="product-search" role="status">Loading search...</div>}>
+      <SearchBar />
+    </Suspense>
+  )
 
   if (loading) {
     return (
       <main className="products-section" aria-live="polite">
+        {searchBar}
         <p className="products-message">Loading products...</p>
       </main>
     )
@@ -27,6 +33,7 @@ function ProductList({ limit }) {
   if (error) {
     return (
       <main className="products-section" aria-live="polite">
+        {searchBar}
         <p className="products-message products-error">{error}</p>
         <button className="products-retry" type="button" onClick={retry}>
           Try again
@@ -49,9 +56,7 @@ function ProductList({ limit }) {
         </p>
       </div>
 
-      <Suspense fallback={null}>
-        <SearchBar />
-      </Suspense>
+      {searchBar}
 
       {visibleProducts.length === 0 ? (
         <p className="products-message">No products found.</p>

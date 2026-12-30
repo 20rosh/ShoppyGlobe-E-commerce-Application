@@ -9,6 +9,16 @@ import './index.css'
 import App from './App.jsx'
 import { store } from './store/store.js'
 
+const redirectPath = sessionStorage.getItem('github-pages-redirect')
+if (redirectPath) {
+  sessionStorage.removeItem('github-pages-redirect')
+  window.history.replaceState(
+    null,
+    '',
+    `${import.meta.env.BASE_URL}${redirectPath.replace(/^\/+/, '')}`,
+  )
+}
+
 const lazyRoute = (load) => createElement(lazy(load))
 
 const router = createBrowserRouter(
