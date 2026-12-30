@@ -1,10 +1,10 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import PropTypes from 'prop-types'
 import { Link } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { addToCart } from '../store/cartSlice'
 import { selectCartItemQuantity } from '../store/cartSelectors'
-import CartAddedNotice from './CartAddedNotice'
+const CartAddedNotice = lazy(() => import('./CartAddedNotice'))
 
 function ProductItem({ product }) {
   const dispatch = useDispatch()
@@ -74,7 +74,9 @@ function ProductItem({ product }) {
           Add to cart
         </button>
         {addedToCart && itemQuantity > 0 && (
-          <CartAddedNotice quantity={itemQuantity} />
+          <Suspense fallback={null}>
+            <CartAddedNotice quantity={itemQuantity} />
+          </Suspense>
         )}
       </div>
     </article>

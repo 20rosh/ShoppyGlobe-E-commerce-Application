@@ -1,10 +1,10 @@
 import { lazy, Suspense } from 'react'
 import PropTypes from 'prop-types'
 import { Link } from 'react-router-dom'
-import SearchBar from './SearchBar'
 import { useSelector } from 'react-redux'
 import useList from '../utlis/useList'
 import { selectFilteredProducts } from '../store/catalogSelectors'
+const SearchBar = lazy(() => import('./SearchBar'))
 const ProductItem = lazy(() => import('./ProductItem'))
 
 function ProductList({ limit }) {
@@ -48,6 +48,10 @@ function ProductList({ limit }) {
             : `${products.length} products`}
         </p>
       </div>
+
+      <Suspense fallback={null}>
+        <SearchBar />
+      </Suspense>
 
       {visibleProducts.length === 0 ? (
         <p className="products-message">No products found.</p>
