@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types'
 import { Link } from 'react-router-dom'
 
 function CartAddedNotice({ quantity }) {
@@ -19,6 +20,10 @@ function CartAddedNotice({ quantity }) {
       </Link>
     </div>
   )
+}
+
+CartAddedNotice.propTypes = {
+  quantity: PropTypes.number.isRequired,
 }
 
 export default CartAddedNotice

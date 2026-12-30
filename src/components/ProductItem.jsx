@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PropTypes from 'prop-types'
 import { Link } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { addToCart } from '../store/cartSlice'
@@ -78,6 +79,20 @@ function ProductItem({ product }) {
       </div>
     </article>
   )
+}
+
+ProductItem.propTypes = {
+  product: PropTypes.shape({
+    id: PropTypes.number.isRequired,
+    title: PropTypes.string.isRequired,
+    thumbnail: PropTypes.string.isRequired,
+    discountPercentage: PropTypes.number,
+    category: PropTypes.string,
+    description: PropTypes.string,
+    price: PropTypes.number.isRequired,
+    rating: PropTypes.number,
+    stock: PropTypes.number,
+  }).isRequired,
 }
 
 export default ProductItem

@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react'
+import PropTypes from 'prop-types'
 import { Link } from 'react-router-dom'
 import SearchBar from './SearchBar'
 import { useSelector } from 'react-redux'
@@ -66,6 +67,10 @@ function ProductList({ limit }) {
       )}
     </main>
   )
+}
+
+ProductList.propTypes = {
+  limit: PropTypes.number,
 }
 
 export default ProductList
