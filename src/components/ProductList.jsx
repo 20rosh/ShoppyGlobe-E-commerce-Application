@@ -7,7 +7,7 @@ import { selectFilteredProducts } from '../store/catalogSelectors'
 const SearchBar = lazy(() => import('./SearchBar'))
 const ProductItem = lazy(() => import('./ProductItem'))
 
-function ProductList({ limit }) {
+function ProductList({ limit, showSearch = true }) {
   const { loading, error, retry } = useList()
   const products = useSelector(selectFilteredProducts)
   const visibleProducts =
@@ -15,11 +15,11 @@ function ProductList({ limit }) {
       ? products.slice(0, limit)
       : products
   const hasMoreProducts = visibleProducts.length < products.length
-  const searchBar = (
+  const searchBar = showSearch ? (
     <Suspense fallback={<div className="product-search" role="status">Loading search...</div>}>
       <SearchBar />
     </Suspense>
-  )
+  ) : null
 
   if (loading) {
     return (
@@ -80,6 +80,7 @@ function ProductList({ limit }) {
 
 ProductList.propTypes = {
   limit: PropTypes.number,
+  showSearch: PropTypes.bool,
 }
 
 export default ProductList

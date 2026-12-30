@@ -161,7 +161,7 @@ function Home() {
         </div>
 
         <Suspense fallback={<div className="component-loading" role="status">Loading products...</div>}>
-          <ProductList limit={8} />
+          <ProductList limit={8} showSearch={false} />
         </Suspense>
       </section>
 
