@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
+import { useDispatch } from 'react-redux'
+import { setProducts } from '../store/catalogSlice'
 
-const PRODUCTS_URL = 'https://dummyjson.com/products?limit=0'
+const PRODUCTS_URL = 'https://dummyjson.com/products?limit=200'
 
 function useList() {
-  // Products – stores the products received from the API.
-  const [products, setProducts] = useState([])
-  // Loading – tells whether products are being fetched.
+  const dispatch = useDispatch()
   const [loading, setLoading] = useState(true)
-  // Error – stores an error message if something goes wrong.
   const [error, setError] = useState('')
   const [requestId, setRequestId] = useState(0)
 
@@ -32,7 +31,7 @@ function useList() {
         }
 
         if (!controller.signal.aborted) {
-          setProducts(data.products)
+          dispatch(setProducts(data.products))
         }
       } catch (fetchError) {
         if (!controller.signal.aborted) {
@@ -48,14 +47,13 @@ function useList() {
     fetchProducts()
 
     return () => controller.abort()
-  }, [requestId])
+  }, [dispatch, requestId])
 
   const retry = useCallback(() => {
     setRequestId((currentRequestId) => currentRequestId + 1)
   }, [])
 
   return {
-    products,
     loading,
     error,
     retry,
