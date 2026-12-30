@@ -1,12 +1,17 @@
 
 import { lazy, Suspense } from 'react'
+import { useLocation } from 'react-router-dom'
 const ProductList = lazy(() => import('../src/components/ProductList'))
 const SearchBar = lazy(() => import('../src/components/SearchBar'))
 import './Home.css'
 
 function Home() {
+  const location = useLocation()
+  const orderPlaced = location.state?.orderPlaced === true
+
   return (
     <main className="home-page">
+      {orderPlaced && <p className="order-confirmation" role="status">Order placed</p>}
 
       {/* Hero Section */}
       <section className="hero-section">

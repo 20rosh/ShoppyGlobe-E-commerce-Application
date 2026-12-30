@@ -1,10 +1,19 @@
-import { Link } from 'react-router-dom'
-import { useSelector } from 'react-redux'
+import { Link, useNavigate } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
+import { clearCart } from '../store/cartSlice'
 import { selectCartItems, selectCartTotal } from '../store/cartSelectors'
 
 function CheckoutPage() {
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
   const items = useSelector(selectCartItems)
   const total = useSelector(selectCartTotal)
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    dispatch(clearCart())
+    navigate('/', { state: { orderPlaced: true } })
+  }
 
   return <main className="checkout-page">
     <h1>Checkout</h1>
@@ -12,7 +21,7 @@ function CheckoutPage() {
       <p>Your cart is empty. Add items before checking out.</p>
       <Link to="/products">Browse products</Link>
     </section> : <div className="checkout-layout">
-      <form className="checkout-form" onSubmit={(event) => event.preventDefault()}>
+      <form className="checkout-form" onSubmit={handleSubmit}>
         <h2>Delivery details</h2>
         <label>Full name<input name="name" autoComplete="name" required /></label>
         <label>Email<input name="email" type="email" autoComplete="email" required /></label>
@@ -22,7 +31,6 @@ function CheckoutPage() {
           <label>Postal code<input name="postalCode" autoComplete="postal-code" required /></label>
         </div>
         <button type="submit">Place order</button>
-        <p className="checkout-note">Order placement is not connected yet.</p>
       </form>
       <section className="checkout-summary" aria-label="Order summary">
         <h2>Order summary</h2>

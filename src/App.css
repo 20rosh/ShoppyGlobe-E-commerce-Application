@@ -278,6 +278,7 @@ body{
 .checkout-address-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .checkout-form button { justify-self: start; }
 .checkout-note { margin: 0; color: #64748b; font-size: .85rem; }
+.order-confirmation { width: min(100% - 40px, 1000px); box-sizing: border-box; margin: 20px auto; padding: 12px 16px; border: 1px solid #c5e8ce; border-radius: 8px; color: #235d36; background: #f0faf2; font-weight: 700; }
 .checkout-summary ul { display: grid; gap: 14px; margin: 20px 0; padding: 0; list-style: none; }
 .checkout-summary li, .checkout-total { display: flex; justify-content: space-between; gap: 12px; }
 .checkout-total { padding-top: 16px; border-top: 1px solid #d9e5f3; font-size: 1.1rem; }
