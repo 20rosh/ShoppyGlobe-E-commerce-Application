@@ -93,48 +93,21 @@ The application uses `useEffect` and a custom React hook to fetch product data a
 
 ```text
 shoppyGlobe/
-│
+├── .github/workflows/deploy-pages.yml
+├── Pages/            Home.jsx, About.jsx and their CSS
 ├── public/
-│
 ├── src/
-│   ├── components/
-│   │   ├── Header.jsx
-│   │   ├── ProductList.jsx
-│   │   ├── ProductItem.jsx
-│   │   ├── CartItem.jsx
-│   │   ├── SearchBar.jsx
-│   │   └── Footer.jsx
-│   │
-│   ├── pages/
-│   │   ├── Home.jsx
-│   │   ├── About.jsx
-│   │   ├── ProductDetail.jsx
-│   │   ├── CartPage.jsx
-│   │   ├── CheckoutPage.jsx
-│   │   └── NotFound.jsx
-│   │
-│   ├── redux/
-│   │   ├── store.js
-│   │   ├── cartSlice.js
-│   │   └── selectors.js
-│   │
-│   ├── hooks/
-│   │   └── useList.js
-│   │
+│   ├── components/   Header, Footer, ProductList, ProductItem, ProductDetail,
+│   │                 SearchBar, CartPage, CartItem, CartAddedNotice,
+│   │                 CheckoutPage, Feedback, NotFound
+│   ├── store/        store, cartSlice, cartSelectors,
+│   │                 catalogSlice, catalogSelectors
+│   ├── utlis/        useList.jsx
 │   ├── App.jsx
-│   ├── App.css
-│   ├── index.css
 │   └── main.jsx
-│
-├── .github/
-│   └── workflows/
-│       └── deploy-pages.yml
-│
 ├── index.html
 ├── package.json
-├── package-lock.json
-├── vite.config.js
-└── README.md
+└── vite.config.js
 ```
 
 *Note: Adjust the file and folder names above if they differ from your final project structure.*
